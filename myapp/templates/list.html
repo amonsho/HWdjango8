@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/list.css' %}">
+</head>
+<body>
+    <div class="container">
+    <a href="{%url 'add_p' %}"><button class="add-button">Add</button></a>
+    {% for product in products %}
+    <div class="product-card">
+    <h3>User id:{{product.user.id}}</h3>
+    <h3>Product id:{{product.id}}</h3>
+    <h3>Title: {{product.title}}</h3>
+    <h3>Description: {{product.description}}</h3>
+    <h3>Price: {{product.price}}</h3>
+
+    <div class="button-group">
+    <a href="{% url 'update_p' product.id %}"><button>Update</button></a>
+    <a href="{% url 'delete_p' product.id %}"><button>Delete</button></a>
+    <a href="{% url 'details_p' product.id %}"><button>Details</button></a>
+    </div>
+
+    </div>
+    {% endfor %}
+    </div>
+</body>
+</html>

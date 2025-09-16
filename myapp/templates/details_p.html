@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'styles/details.css' %}">
+</head>
+<body>
+    <div class="container">
+    <h1>details products</h1>
+
+    <div class="product-info">
+    <h2>User id:{{products.user.id}}</h2>
+    <h2>Title:{{products.title}}</h2>
+    <h2>Description:{{products.description}}</h2>
+    <h2>Price:{{products.price}}</h2>
+    </div>
+    <a href="{% url 'get_p' %}"><button>Back</button></a>
+    </div>
+</body>
+</html>
